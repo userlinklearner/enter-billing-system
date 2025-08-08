@@ -136,16 +136,32 @@ def deploy_to_github():
     print(f"🚀 Fazendo deploy para: {repo_url}")
     
     try:
-        # Check if remote origin exists
+        # Check current remote URL
         result = subprocess.run(['git', 'remote', 'get-url', 'origin'], 
                               capture_output=True, text=True)
         
-        if result.returncode != 0:
+        if result.returncode == 0:
+            current_url = result.stdout.strip()
+            print(f"🔍 Remote atual: {current_url}")
+            
+            # Check if URL is correct
+            if "SEU-USUARIO" in current_url or current_url != repo_url:
+                print("🔧 Corrigindo URL do repositório...")
+                subprocess.run(['git', 'remote', 'set-url', 'origin', repo_url], check=True)
+                print("✅ URL corrigida")
+        else:
             # Add remote origin
             subprocess.run(['git', 'remote', 'add', 'origin', repo_url], check=True)
             print("✅ Remote origin adicionado")
-        else:
-            print("✅ Remote origin já existe")
+        
+        # Check if we're on main branch
+        result = subprocess.run(['git', 'branch', '--show-current'], 
+                              capture_output=True, text=True)
+        current_branch = result.stdout.strip()
+        
+        if current_branch != 'main':
+            print(f"🔄 Mudando de '{current_branch}' para 'main'...")
+            subprocess.run(['git', 'checkout', '-b', 'main'], check=False)
         
         # Add all files
         subprocess.run(['git', 'add', '.'], check=True)
@@ -161,10 +177,33 @@ def deploy_to_github():
             print("ℹ️ Nenhuma alteração para commit")
         
         # Push to GitHub
-        subprocess.run(['git', 'push', '-u', 'origin', 'main'], check=True)
-        print("✅ Código enviado para GitHub!")
+        print("📤 Enviando para GitHub...")
+        result = subprocess.run(['git', 'push', '-u', 'origin', 'main'], 
+                              capture_output=True, text=True)
         
-        return True
+        if result.returncode == 0:
+            print("✅ Código enviado para GitHub!")
+            return True
+        else:
+            print("❌ Erro no push:")
+            print(result.stderr)
+            
+            # Try to diagnose the issue
+            if "Repository not found" in result.stderr:
+                print("\n🔍 DIAGNÓSTICO:")
+                print("1. Verifique se o repositório existe: https://github.com/userlinklearner/enter-billing-system")
+                print("2. Verifique se você tem permissão de escrita")
+                print("3. Talvez precise fazer login no Git:")
+                print("   git config --global user.name 'Seu Nome'")
+                print("   git config --global user.email 'seu@email.com'")
+                
+            elif "Authentication failed" in result.stderr:
+                print("\n🔐 PROBLEMA DE AUTENTICAÇÃO:")
+                print("1. Configure seu token do GitHub:")
+                print("   https://github.com/settings/tokens")
+                print("2. Use o token como senha quando solicitado")
+                
+            return False
         
     except subprocess.CalledProcessError as e:
         print(f"❌ Erro no deploy: {e}")
