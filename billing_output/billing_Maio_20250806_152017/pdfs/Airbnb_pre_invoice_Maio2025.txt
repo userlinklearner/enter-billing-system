@@ -1,0 +1,12 @@
+PRÉ-FATURAMENTO
+==================================================
+
+Mês: Maio/2025
+Cliente: Airbnb
+Casos: 362
+
+VALORES:
+Cálculo: 362 casos × USD 300.0 × 5.5
+Valor Bruto: R$ 597.300,00
+Retenção (6.5%): R$ 38.824,50
+Valor Líquido: R$ 558.475,50

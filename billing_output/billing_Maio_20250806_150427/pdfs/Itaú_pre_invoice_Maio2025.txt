@@ -1,0 +1,12 @@
+PRÉ-FATURAMENTO
+==================================================
+
+Mês: Maio/2025
+Cliente: Itaú
+Casos: 3,084
+
+VALORES:
+Cálculo: 3084 casos × R$ 200,00
+Valor Bruto: R$ 616.800,00
+Retenção (6.5%): R$ 40.092,00
+Valor Líquido: R$ 576.708,00

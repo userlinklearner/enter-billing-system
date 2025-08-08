@@ -1,0 +1,12 @@
+PRÉ-FATURAMENTO
+==================================================
+
+Mês: Maio/2025
+Cliente: Santander
+Casos: 1,542
+
+VALORES:
+Cálculo: 
+Valor Bruto: R$ 0,00
+Retenção (6.5%): R$ 0,00
+Valor Líquido: R$ 0,00
